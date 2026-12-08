@@ -1,26 +1,221 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   DEVELOPER PORTFOLIO
+   DARK EDITORIAL / GLASSMORPHISM THEME
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --background: #101116;
+  --foreground: #e8e9ef;
+
+  --surface: #191b24;
+  --surface-secondary: #20232e;
+
+  --muted: #9295a5;
+  --border: rgba(255, 255, 255, 0.09);
+
+  --primary: #8b9bd7;
+  --primary-hover: #a5b2e8;
+  --primary-light: rgba(139, 155, 215, 0.16);
+
+  --radius: 16px;
+
+  --glass: rgba(25, 27, 36, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.11);
 }
+
+/* Tailwind CSS theme configuration */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global reset */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(89, 105, 170, 0.12),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 85% 35%,
+      rgba(112, 83, 145, 0.09),
+      transparent 35%
+    ),
+    var(--background);
+
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Text selection */
+
+::selection {
+  background: rgba(139, 155, 215, 0.35);
+  color: #ffffff;
+}
+
+/* Links */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Buttons */
+
+button {
+  cursor: pointer;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Reusable page container */
+
+.container-custom {
+  width: min(100% - 40px, 1200px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    width: min(100% - 64px, 1200px);
+  }
+}
+
+/* Section divider */
+
+.section-divider {
+  border-top: 1px solid var(--border);
+}
+
+/* ========================================
+   GLASS EFFECTS
+======================================== */
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.015)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+/* ========================================
+   GRADIENTS
+======================================== */
+
+.text-gradient {
+  background: linear-gradient(
+    110deg,
+    #e8e9ef 0%,
+    #a9b5e8 48%,
+    #a99acb 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 155, 215, 0.5),
+    transparent 45%,
+    rgba(169, 154, 203, 0.3)
+  );
+}
+
+/* ========================================
+   BACKGROUND DECORATION
+======================================== */
+
+.ambient-glow {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.16;
+}
+
+/* ========================================
+   ANIMATION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
