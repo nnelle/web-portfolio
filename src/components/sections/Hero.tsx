@@ -139,7 +139,9 @@ export default function Hero() {
             </a>
 
             <a
-              href="#contact"
+              href="https://www.linkedin.com/in/ronnelle-mendoza-246501324/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="transition-colors hover:text-primary"
             >
               LinkedIn
