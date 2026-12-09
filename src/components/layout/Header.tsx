@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/data/navigation";
@@ -12,13 +13,7 @@ export default function Header() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const sections = [
-      "home",
-      "projects",
-      "about",
-      "skills",
-      "contact",
-    ];
+    const sections = ["home", "projects", "contact"];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -41,7 +36,10 @@ export default function Header() {
 
     sections.forEach((id) => {
       const section = document.getElementById(id);
-      if (section) observer.observe(section);
+
+      if (section) {
+        observer.observe(section);
+      }
     });
 
     return () => observer.disconnect();
@@ -61,15 +59,21 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-white/2.5 bg-[#101116]/80 backdrop-blur-xl">
       <div className="container-custom flex h-16 items-center justify-between">
 
-        {/* Logo */}
+        {/* Logo - Home Button */}
         <a
           href="#home"
           onClick={closeMobileMenu}
           className="group flex items-center gap-2.5"
+          aria-label="Go to homepage"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary transition-colors group-hover:bg-primary/20">
-            N.
-          </span>
+          <Image
+            src="/images/logo.png"
+            alt="Portfolio logo"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 rounded-lg object-contain transition-transform duration-300 group-hover:scale-105"
+          />
 
           <span className="text-sm font-semibold tracking-tight">
             Developer<span className="text-primary">.</span>
@@ -77,7 +81,7 @@ export default function Header() {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-12 md:flex md:ml-12 lg:ml-70">
           {navigation.map((item) => {
             const isActive = activeSection === item.href.slice(1);
 
@@ -85,6 +89,11 @@ export default function Header() {
               <a
                 key={item.label}
                 href={item.href}
+                onClick={() => {
+                  if (item.href === "#home") {
+                    setActiveSection("home");
+                  }
+                }}
                 className={`relative py-2 text-xs font-medium transition-colors duration-300 ${
                   isActive
                     ? "text-foreground"
@@ -149,7 +158,13 @@ export default function Header() {
                 <motion.a
                   key={item.label}
                   href={item.href}
-                  onClick={closeMobileMenu}
+                  onClick={() => {
+                    closeMobileMenu();
+
+                    if (item.href === "#home") {
+                      setActiveSection("home");
+                    }
+                  }}
                   initial={reduceMotion ? false : { opacity: 0, x: -8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{

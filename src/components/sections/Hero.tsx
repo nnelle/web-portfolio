@@ -88,11 +88,11 @@ export default function Hero() {
             transition={revealTransition}
             className="max-w-3xl text-[clamp(2.4rem,5.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.055em]"
           >
-            I build things
+            Building software
             <br />
-            for{" "}
+            {" "}
             <span className="text-gradient font-normal italic">
-              the real world.
+              one idea at a time.
             </span>
           </motion.h1>
 
@@ -242,7 +242,7 @@ export default function Hero() {
             <div className="absolute inset-x-0 bottom-0 px-5 pb-5 sm:px-7 sm:pb-7">
               <div className="max-w-xs">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
-                  A little about me
+                  
                 </p>
 
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">

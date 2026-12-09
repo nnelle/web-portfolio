@@ -34,7 +34,7 @@ export const projects: Project[] = [
     featured: true,
     accent: "from-blue-500/20 via-indigo-500/10 to-transparent",
     link: "https://navaldoctors.vercel.app/",
-    linkLabel: "View application",
+    linkLabel: "View Web Application",
   },
   {
     number: "02",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
   },
   {
     number: "05",
-    title: "BIPSU Website",
+    title: "STCS Announcement System",
     category: "Web Development",
     description:
       "A Django-based web development project built with Python, HTML, and CSS.",
@@ -85,8 +85,8 @@ export const projects: Project[] = [
     icon: Globe,
     featured: false,
     accent: "from-cyan-500/20 via-sky-500/10 to-transparent",
-    link: "https://github.com/nnelle/webApp",
-    linkLabel: "View application",
+    link: "https://nnelle.pythonanywhere.com/",
+    linkLabel: "View Web Application",
   },
 {
     number: "06",
